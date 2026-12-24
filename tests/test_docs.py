@@ -1,21 +1,20 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Tests how thoroughly the CAL-ACCESS database has been documented.
 """
+
 # Testing
+# Logging
+import logging
+
+# Text
+import re
+
+import agate
 from django.test import TestCase
 
 # Stuff to test
 from calaccess_raw import get_model_list
 from calaccess_raw.fields import ForeignKeyField
-
-# Text
-import re
-import agate
-
-# Logging
-import logging
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +29,7 @@ class DocumentationTestCase(TestCase):
         """
         Load data into the database before running other tests.
         """
-        super(DocumentationTestCase, cls).setUpClass()
+        super().setUpClass()
 
     def attr_test_output(self, obj_type, attr_name, results):
         """
@@ -83,13 +82,12 @@ class DocumentationTestCase(TestCase):
         results = []
         # Loop through the models
         for m in get_model_list():
-
             # Verify the model has a UNIQUE_KEY attribute
             exists = m().UNIQUE_KEY is not None
 
             # Verify that the field names are not lowercase
             lowercases = (
-                sum([1 for k in m().get_unique_key_list() if re.search("[a-z]{1,}", k)])
+                sum(1 for k in m().get_unique_key_list() if re.search("[a-z]{1,}", k))
                 or 0
             )
             if lowercases:
@@ -186,14 +184,12 @@ class DocumentationTestCase(TestCase):
         model_list = [x for x in get_model_list() if x.__name__ not in exceptions]
 
         for m in model_list:
-
             if m().DOCUMENTCLOUD_PAGES:
                 cal_access_tables = False
                 map_cal_format = False
 
                 # cycle through objs, checking for IDs
                 for doc_pages in m().DOCUMENTCLOUD_PAGES:
-
                     if doc_pages.id == "2711614-CalAccessTablesWeb":
                         cal_access_tables = True
                     elif doc_pages.id == "2711616-MapCalFormat2Fields":
@@ -242,9 +238,11 @@ class DocumentationTestCase(TestCase):
                     exists = True
                 else:
                     exists = False
-                results.append(
-                    [m().klass_group, "%s.%s" % (m.__name__, f.name), exists]
-                )
+                results.append([
+                    m().klass_group,
+                    "%s.%s" % (m.__name__, f.name),
+                    exists,
+                ])
         self.attr_test_output("field", "help_text", results)
 
     def test_choices(self):
@@ -280,40 +278,34 @@ class DocumentationTestCase(TestCase):
                     any(x in f.name for x in choice_field_strs)
                     and f.name != "memo_code"
                     and f.__class__ is not ForeignKeyField
-                    and "{}.{}".format(m().klass_name, f.name) not in exceptions
+                    and f"{m().klass_name}.{f.name}" not in exceptions
                 ):
                     if not f.choices:
-                        results.append(
-                            (
-                                m().klass_group,
-                                m.__name__,
-                                f.name,
-                                "Has no CHOICES defined",
-                            )
-                        )
+                        results.append((
+                            m().klass_group,
+                            m.__name__,
+                            f.name,
+                            "Has no CHOICES defined",
+                        ))
 
                     if not f.documentcloud_pages:
-                        results.append(
-                            (
-                                m().klass_group,
-                                m.__name__,
-                                f.name,
-                                "Has no `documentcloud_pages` defined",
-                            )
-                        )
+                        results.append((
+                            m().klass_group,
+                            m.__name__,
+                            f.name,
+                            "Has no `documentcloud_pages` defined",
+                        ))
 
                     # Pull out all the choices in that field
                     for slug, name in f.flatchoices:
                         # Make sure that each has a definition
                         if not name or name == "":
-                            results.append(
-                                (
-                                    m().klass_group,
-                                    m.__name__,
-                                    f.name,
-                                    "Value '%s' undefined in CHOICES" % slug,
-                                )
-                            )
+                            results.append((
+                                m().klass_group,
+                                m.__name__,
+                                f.name,
+                                "Value '%s' undefined in CHOICES" % slug,
+                            ))
 
         table = agate.Table(results, ["group", "model", "field", "message"])
         table.print_table(max_rows=None, max_column_width=50)

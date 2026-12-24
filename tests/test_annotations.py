@@ -1,15 +1,17 @@
 """
 Tests annotations of the data.
 """
+
 # Testing
-from django.test import TestCase
-
-# Stuff to test
-import os
-from calaccess_raw import annotations
-
 # Logging
 import logging
+
+# Stuff to test
+import pathlib
+
+from django.test import TestCase
+
+from calaccess_raw import annotations
 
 logger = logging.getLogger(__name__)
 
@@ -36,8 +38,8 @@ class AnnotationTestCase(TestCase):
         Test attributes of the DocumentCloud object.
         """
         dc = annotations.DocumentCloud("2753585", 1, 1)
-        if os.path.exists(dc.metadata_filename):
-            os.remove(dc.metadata_filename)
+        if pathlib.Path(dc.metadata_filename).exists():
+            pathlib.Path(dc.metadata_filename).unlink()
         dc.metadata
         dc.metadata
         dc.title

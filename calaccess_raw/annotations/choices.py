@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Includes dicts of cannonical look-up / choice field values (e.g., 'codes' and 'types').
 
@@ -21,6 +19,7 @@ pages in our models, like so:
     documentcloud_pages=look_ups.DOCS['office_codes'],
 
 """
+
 from .documents import DocumentCloud
 
 DOCS = {

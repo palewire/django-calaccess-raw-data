@@ -1,21 +1,22 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Load clean CAL-ACCESS CSV file into a database model.
 """
+
 # Files
-import os
+import pathlib
+
 from csvkit import reader
 
 # Django config
 from django.apps import apps
 from django.conf import settings
 
+# Commands
+from django.core.management.base import CommandError
+
 # Database
 from django.db import connections, router
 
-# Commands
-from django.core.management.base import CommandError
 from calaccess_raw.management.commands import CalAccessCommand
 
 
@@ -30,7 +31,7 @@ class Command(CalAccessCommand):
         """
         Adds custom arguments specific to this command.
         """
-        super(Command, self).add_arguments(parser)
+        super().add_arguments(parser)
         # positional (required) arg
         parser.add_argument(
             "model_name", help="Name of the model into which data will be loaded"
@@ -55,7 +56,7 @@ class Command(CalAccessCommand):
         """
         Make it happen.
         """
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
 
         # set / compute any attributes that multiple class methods need
         self.keep_file = options["keep_file"]
@@ -70,17 +71,17 @@ class Command(CalAccessCommand):
         self.database = router.db_for_write(model=self.model)
 
         # Get the row count from the source CSV
-        with open(self.csv, "r") as infile:
+        with pathlib.Path(self.csv).open() as infile:
             self.csv_row_count = max(sum(1 for line in infile) - 1, 0)
 
         # Quit if the CSV is empty.
         if not self.csv_row_count:
             if self.verbosity > 2:
-                self.failure("{} is empty.".format(self.csv))
+                self.failure(f"{self.csv} is empty.")
             return
 
         # Get the headers from the source CSV
-        with open(self.csv, "r") as infile:
+        with pathlib.Path(self.csv).open() as infile:
             csv_reader = reader(infile)
             self.csv_headers = next(csv_reader)
 
@@ -91,7 +92,7 @@ class Command(CalAccessCommand):
 
         # if not keeping files, remove the csv file
         if not self.keep_file:
-            os.remove(self.csv)
+            pathlib.Path(self.csv).unlink()
 
     def load(self):
         """
@@ -103,7 +104,7 @@ class Command(CalAccessCommand):
                 engine = settings.DATABASES[self.database]["ENGINE"]
             except KeyError:
                 raise TypeError(
-                    "{} not configured in DATABASES settings.".format(self.database)
+                    f"{self.database} not configured in DATABASES settings."
                 )
 
         # set up database connection
@@ -126,15 +127,13 @@ class Command(CalAccessCommand):
         Load the file into a PostgreSQL database using COPY.
         """
         # Drop all the records from the target model's real table
-        sql = 'TRUNCATE TABLE "{}" RESTART IDENTITY CASCADE'.format(
-            self.model._meta.db_table
-        )
+        sql = f'TRUNCATE TABLE "{self.model._meta.db_table}" RESTART IDENTITY CASCADE'
         self.cursor.execute(sql)
 
         # Create a mapping between our django models and the CSV headers
-        model_mapping = dict(
-            (f.name, f.db_column) for f in self.model._meta.fields if f.db_column
-        )
+        model_mapping = {
+            f.name: f.db_column for f in self.model._meta.fields if f.db_column
+        }
 
         # Load the data
         self.model.objects.from_csv(self.csv, model_mapping, using=self.database)

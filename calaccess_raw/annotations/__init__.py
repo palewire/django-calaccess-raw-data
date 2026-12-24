@@ -1,16 +1,16 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Utilities for representing and interacting with CAL-ACCESS reference documents and forms.
 """
+
 # Helpers
-import os
 import csv
+import os
+import pathlib
 
 # Annotations data
 from . import choices
-from .forms import FilingForm, FilingFormSection
 from .documents import DocumentCloud, DocumentCloudPage
+from .forms import FilingForm, FilingFormSection
 
 
 def load_forms():
@@ -21,16 +21,16 @@ def load_forms():
 
     # Read in forms
     form_path = os.path.join(this_dir, "forms.csv")
-    with open(form_path, "r") as form_obj:
+    with pathlib.Path(form_path).open() as form_obj:
         form_reader = csv.DictReader(form_obj)
         form_list = [FilingForm(**row) for row in form_reader]
 
     # Read in sections
     section_path = os.path.join(this_dir, "sections.csv")
-    with open(section_path, "r") as section_obj:
+    with pathlib.Path(section_path).open() as section_obj:
         section_reader = csv.DictReader(section_obj)
         for section in section_reader:
-            form = next((x for x in form_list if x.id == section["form_id"]))
+            form = next(x for x in form_list if x.id == section["form_id"])
             form.add_section(**section)
 
     # Pass it out
@@ -56,12 +56,12 @@ def sort_choices(codes_dict):
 
 
 __all__ = (
+    "FORMS",
     "DocumentCloud",
     "DocumentCloudPage",
     "FilingForm",
     "FilingFormSection",
-    "FORMS",
-    "get_form",
     "choices",
+    "get_form",
     "sort_choices",
 )

@@ -1,8 +1,10 @@
 """
 Extract the CAL-ACCESS raw data files from downloaded ZIP.
 """
-import re
+
 import os
+import pathlib
+import re
 import shutil
 import zipfile
 
@@ -20,7 +22,7 @@ class Command(CalAccessCommand):
         """
         Adds custom arguments specific to this command.
         """
-        super(Command, self).add_arguments(parser)
+        super().add_arguments(parser)
         parser.add_argument(
             "--keep-files",
             action="store_true",
@@ -33,13 +35,13 @@ class Command(CalAccessCommand):
         """
         Make it happen.
         """
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
         self.header("Extracting raw data files")
 
         # flush tsv dir
-        if os.path.exists(self.tsv_dir):
+        if pathlib.Path(self.tsv_dir).exists():
             shutil.rmtree(self.tsv_dir)
-        os.mkdir(self.tsv_dir)
+        pathlib.Path(self.tsv_dir).mkdir()
 
         # Do it
         self.extract_tsv_files()

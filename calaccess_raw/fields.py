@@ -3,8 +3,8 @@ Custom field overrides.
 
 Allow for cleaning and transforming the data when it is loaded into the database with PostgreSQL's COPY command.
 """
-from django.db.models import fields
-from django.db.models import ForeignKey
+
+from django.db.models import ForeignKey, fields
 from django.template.defaultfilters import capfirst
 
 
@@ -19,8 +19,7 @@ class CalAccessFieldMixin(fields.Field):
         """
         if self.help_text:
             return capfirst(self.help_text)
-        else:
-            return ""
+        return ""
 
     def is_unique_key(self):
         """
@@ -45,13 +44,13 @@ class DocumentCloudMixin(fields.Field):
         Overrides the standard __init__ to add our documentcloud_page_urls option.
         """
         self.documentcloud_pages = documentcloud_pages
-        super(DocumentCloudMixin, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
 
     def deconstruct(self):
         """
         Overrides the standard deconstruct method to add our documentcloud_page_urls option.
         """
-        name, path, args, kwargs = super(DocumentCloudMixin, self).deconstruct()
+        name, path, args, kwargs = super().deconstruct()
         # Only include kwarg if it's not the default
         if self.documentcloud_pages != []:
             kwargs["documentcloud_pages"] = self.documentcloud_pages
@@ -75,7 +74,7 @@ class CharField(fields.CharField, CalAccessFieldMixin, DocumentCloudMixin):
         """
         Returns a custom description for documentation that includes the max length.
         """
-        return super(CharField, self).description % dict(max_length=self.max_length)
+        return super().description % dict(max_length=self.max_length)
 
 
 class DateField(fields.DateField, CalAccessFieldMixin):

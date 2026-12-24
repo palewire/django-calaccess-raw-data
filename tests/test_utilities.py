@@ -1,15 +1,16 @@
 """
 Tests for the utilities storied in app's __init__.py file.
 """
+
 # Testing
+# Logging
+import logging
+
 from django.test import TestCase
 from django.test.utils import override_settings
 
 # Stuff to test
 import calaccess_raw
-
-# Logging
-import logging
 
 logger = logging.getLogger(__name__)
 

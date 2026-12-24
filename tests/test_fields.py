@@ -1,15 +1,15 @@
 """
 Tests for custom database fields.
 """
+
 # Testing
+# Logging
+import logging
+
 from django.test import TestCase
 
 # Stuff to test
-from calaccess_raw import fields
-from calaccess_raw import models
-
-# Logging
-import logging
+from calaccess_raw import fields, models
 
 logger = logging.getLogger(__name__)
 

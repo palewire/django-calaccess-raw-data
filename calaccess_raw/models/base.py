@@ -1,15 +1,15 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Base models for tables from the CAL-ACCESS database.
 """
+
 # Text
 import textwrap
 
 # Models
 from django.db import models
-from calaccess_raw import managers
 from django.db.models.base import ModelBase
+
+from calaccess_raw import managers
 
 
 class CalAccessMetaClass(ModelBase):
@@ -23,12 +23,12 @@ class CalAccessMetaClass(ModelBase):
         """
         Override the default __new__ behavior.
         """
-        klass = super(CalAccessMetaClass, cls).__new__(cls, name, bases, attrs)
+        klass = super().__new__(cls, name, bases, attrs)
 
         # Cook up an automated verbose name for each model
         klass_group = str(klass).split(".")[-2].upper()
         klass_table = klass._meta.db_table
-        klass_name = "{0}: {1}".format(klass_group, klass_table)
+        klass_name = f"{klass_group}: {klass_table}"
 
         # Insert the verbose name into each model's configuration
         klass._meta.verbose_name = klass_name
@@ -153,14 +153,11 @@ class CalAccessBaseModel(models.Model):
         """
         Return UNIQUE_KEY setting as a list regardless of its data type.
         """
-        if self.__class__.UNIQUE_KEY is None:
+        if self.__class__.UNIQUE_KEY is None or self.__class__.UNIQUE_KEY is False:
             return []
-        elif self.__class__.UNIQUE_KEY is False:
-            return []
-        elif isinstance(self.__class__.UNIQUE_KEY, (list, tuple)):
+        if isinstance(self.__class__.UNIQUE_KEY, (list, tuple)):
             return self.__class__.UNIQUE_KEY
-        else:
-            return [self.__class__.UNIQUE_KEY]
+        return [self.__class__.UNIQUE_KEY]
 
     def get_documentcloud_pages(self):
         """

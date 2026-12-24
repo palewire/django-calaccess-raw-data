@@ -1,23 +1,22 @@
 """
-Tests the adminstration panel configuration.
+Tests the administration panel configuration.
 """
+
 # Testing
+# Logging
+import logging
+
 from django.test import TestCase
 
 # Stuff to test
-from calaccess_raw import admin
-from calaccess_raw import models
-from calaccess_raw import get_model_list
-
-# Logging
-import logging
+from calaccess_raw import admin, get_model_list, models
 
 logger = logging.getLogger(__name__)
 
 
 class AdminTestCase(TestCase):
     """
-    Tests the adminstration panel configuration.
+    Tests the administration panel configuration.
     """
 
     def test_models(self):
@@ -27,7 +26,7 @@ class AdminTestCase(TestCase):
         model_list = [m.__name__ for m in get_model_list()]
         admin_list = [a.replace("Admin", "") for a in admin.__all__]
         missing = set(model_list).difference(admin_list)
-        self.assertEqual(missing, set([]))
+        self.assertEqual(missing, set())
 
     def test_methods(self):
         """

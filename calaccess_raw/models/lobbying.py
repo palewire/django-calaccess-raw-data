@@ -1,16 +1,15 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Models for storing lobbying activity tables from the CAL-ACCESS database.
 """
+
 # Models
 from django.db import models
-from calaccess_raw import fields
-from .base import CalAccessBaseModel
 
 # Annotations
-from calaccess_raw import annotations
+from calaccess_raw import annotations, fields
 from calaccess_raw.annotations import DocumentCloud
+
+from .base import CalAccessBaseModel
 
 
 class CvrRegistrationCd(CalAccessBaseModel):

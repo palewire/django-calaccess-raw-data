@@ -1,17 +1,18 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Utilities for representing DocumentCloud documents.
 """
-import os
+
 import json
+import os
+import pathlib
+
 import requests
 from django.conf import settings
 from django.utils.deconstruct import deconstructible
 
 
 @deconstructible
-class DocumentCloudPage(object):
+class DocumentCloudPage:
     """
     A page in a DocumentCloud document.
     """
@@ -26,7 +27,7 @@ class DocumentCloudPage(object):
 
 
 @deconstructible
-class DocumentCloud(object):
+class DocumentCloud:
     """
     A document hosted on DocumentCloud.
 
@@ -44,7 +45,7 @@ class DocumentCloud(object):
             settings.BASE_DIR, ".documentcloud_metadata"
         )
         self.metadata_filename = os.path.join(
-            self.metadata_cache_dir, "{}.json".format(self.id)
+            self.metadata_cache_dir, f"{self.id}.json"
         )
 
     def _request_metadata(self):
@@ -61,8 +62,10 @@ class DocumentCloud(object):
 
         Creates .documentcloud_cache dir if it doesn't already exist.
         """
-        os.path.exists(self.metadata_cache_dir) or os.makedirs(self.metadata_cache_dir)
-        with open(self.metadata_filename, "w") as f:
+        pathlib.Path(self.metadata_cache_dir).exists() or pathlib.Path(
+            self.metadata_cache_dir
+        ).mkdir(parents=True)
+        with pathlib.Path(self.metadata_filename).open("w") as f:
             f.write(self._request_metadata())
 
     @property
@@ -70,9 +73,9 @@ class DocumentCloud(object):
         """
         Returns a dictionary with the document's metadata retrieved from DocumentCould.
         """
-        if not os.path.exists(self.metadata_filename):
+        if not pathlib.Path(self.metadata_filename).exists():
             self._cache_metadata()
-        with open(self.metadata_filename, "r") as f:
+        with pathlib.Path(self.metadata_filename).open() as f:
             self._metadata = json.loads(f.read())
         return self._metadata
 
@@ -98,8 +101,8 @@ class DocumentCloud(object):
         Returns the URL where the document can be found on DocumentCloud.
         """
         if self.start_page:
-            canonical_url = self.metadata["canonical_url"] + "#document/p{}".format(
-                self.start_page
+            canonical_url = (
+                self.metadata["canonical_url"] + f"#document/p{self.start_page}"
             )
         else:
             canonical_url = self.metadata["canonical_url"]
@@ -174,7 +177,7 @@ class DocumentCloud(object):
         Returns the page range as a pretty string.
         """
         if self.end_page:
-            formatted_str = "{0}-{1}".format(self.start_page, self.end_page)
+            formatted_str = f"{self.start_page}-{self.end_page}"
         else:
             formatted_str = str(self.start_page)
         return formatted_str

@@ -3,9 +3,10 @@
 default_install_hook_types: [pre-commit, pre-push]
 default_stages: [pre-commit]
 
-# Reference data (the CAL-ACCESS form and section CSV files, the DocumentCloud
-# metadata, the report CSV and the sample archives) is left byte for byte.
-exclude: ^(calaccess_raw/annotations/.*\.csv|example/(\.documentcloud_metadata|test-data|network-analysis)/|docs/calaccess_raw_files_report\.csv)
+# Reference data (the CAL-ACCESS form and section CSV files, the report CSV), the
+# demo project in example/, the old Sphinx pages in docs/ and the generated
+# migrations are left byte for byte.
+exclude: ^(docs/|calaccess_raw/migrations/|calaccess_raw/annotations/.*\.csv|example/|docs/calaccess_raw_files_report\.csv)
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -75,8 +76,12 @@ repos:
     hooks:
       - id: codespell
         args: [--ignore-words=.codespell-ignore-words.txt]
+        # The models and annotations repeat CAL-ACCESS field names and wording
+        # exactly as the state publishes them, misspellings included.
         exclude: >
           (?x)^(
+            calaccess_raw/.*|
+            example/.*|
             tests/cassettes/.*|
             uv.lock|
             .*package-lock\.json

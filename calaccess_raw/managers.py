@@ -1,9 +1,12 @@
 """
 Custom managers for working with CAL-ACCESS data.
 """
+
 import os
-import calaccess_raw
+
 from postgres_copy import CopyManager
+
+import calaccess_raw
 
 
 class CalAccessManager(CopyManager):
@@ -15,7 +18,7 @@ class CalAccessManager(CopyManager):
         """
         Returns the name of the model's CSV data file.
         """
-        return "{}.csv".format(self.model._meta.db_table.lower())
+        return f"{self.model._meta.db_table.lower()}.csv"
 
     def get_csv_path(self):
         """
@@ -29,7 +32,7 @@ class CalAccessManager(CopyManager):
         """
         Returns the name of the model's raw TSV data file.
         """
-        return "{}.TSV".format(self.model._meta.db_table)
+        return f"{self.model._meta.db_table}.TSV"
 
     def get_tsv_path(self):
         """

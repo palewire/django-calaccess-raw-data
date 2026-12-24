@@ -1,8 +1,7 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Utilities common to all administration panels.
 """
+
 from django.contrib import admin
 
 

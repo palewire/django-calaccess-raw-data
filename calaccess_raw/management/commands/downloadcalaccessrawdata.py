@@ -1,10 +1,12 @@
 """
 Download the latest CAL-ACCESS database ZIP.
 """
-import os
+
+import pathlib
 import shutil
 
 import requests
+
 from calaccess_raw.management.commands import CalAccessCommand
 
 
@@ -19,18 +21,18 @@ class Command(CalAccessCommand):
         """
         Adds custom arguments specific to this command.
         """
-        super(Command, self).add_arguments(parser)
+        super().add_arguments(parser)
 
     def handle(self, *args, **options):
         """
         Make it happen.
         """
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
 
         # flush previous download
-        if os.path.exists(self.download_dir):
+        if pathlib.Path(self.download_dir).exists():
             shutil.rmtree(self.download_dir)
-        os.mkdir(self.download_dir)
+        pathlib.Path(self.download_dir).mkdir()
 
         # Stream the download
         self.header("Downloading ZIP file")
@@ -40,6 +42,6 @@ class Command(CalAccessCommand):
         with requests.get(self.url, stream=True, headers=headers, verify=False) as r:
             r.raise_for_status()
             chunk_size = 1024
-            with open(self.zip_path, "ab") as fp:
+            with pathlib.Path(self.zip_path).open("ab") as fp:
                 for chunk in r.iter_content(chunk_size=chunk_size):
                     fp.write(chunk)

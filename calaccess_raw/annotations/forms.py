@@ -1,15 +1,16 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Utilities for representing CAL-ACCESS forms.
 """
-from .documents import DocumentCloud
-from calaccess_raw import get_model_list
+
 from django.utils.deconstruct import deconstructible
+
+from calaccess_raw import get_model_list
+
+from .documents import DocumentCloud
 
 
 @deconstructible
-class FilingForm(object):
+class FilingForm:
     """
     A form used to collect information for the CAL-ACCESS database.
     """
@@ -36,11 +37,11 @@ class FilingForm(object):
         Returns a short title for the form that includes its type and number.
         """
         if self.id[0] == "E":
-            self._type_and_num = "Electronic Form {}".format(self.id[1:])
+            self._type_and_num = f"Electronic Form {self.id[1:]}"
         elif self.id[0] == "S":
-            self._type_and_num = "Schedule {}".format(self.id[1:])
+            self._type_and_num = f"Schedule {self.id[1:]}"
         else:
-            self._type_and_num = "Form {}".format(self.id[1:])
+            self._type_and_num = f"Form {self.id[1:]}"
 
         return self._type_and_num
 
@@ -49,7 +50,7 @@ class FilingForm(object):
         """
         Returns the full title of the form.
         """
-        self._full_title = "{0}: {1}".format(self.type_and_num, self.title)
+        self._full_title = f"{self.type_and_num}: {self.title}"
         return self._full_title
 
     def add_section(self, id, title, **kwargs):
@@ -91,7 +92,7 @@ class FilingForm(object):
 
 
 @deconstructible
-class FilingFormSection(object):
+class FilingFormSection:
     """
     A section of a FilingForm (e.g., a cover page, summary sheet, schedule or part).
     """
@@ -115,11 +116,7 @@ class FilingFormSection(object):
         """
         Returns full title of the section, including the parent form's name.
         """
-        self._full_title = "{0} ({1}): {2}".format(
-            self.form.type_and_num,
-            self.form.title,
-            self.title,
-        )
+        self._full_title = f"{self.form.type_and_num} ({self.form.title}): {self.title}"
         return self._full_title
 
     def __str__(self):

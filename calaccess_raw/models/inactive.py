@@ -1,16 +1,15 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Models for storing inactive and deprecated tables from the CAL-ACCESS database.
 """
+
 # Models
 from django.db import models
-from calaccess_raw import fields
-from .base import CalAccessBaseModel
 
 # Annotations
-from calaccess_raw import annotations
+from calaccess_raw import annotations, fields
 from calaccess_raw.annotations import DocumentCloud
+
+from .base import CalAccessBaseModel
 
 
 class BallotMeasuresCd(CalAccessBaseModel):
@@ -2249,4 +2248,4 @@ or "BADFORMAT" and a three-digit number.',
         ordering = ("-filing_date",)
 
     def __str__(self):
-        return "{} ({})".format(self.vendor, self.filing_date)
+        return f"{self.vendor} ({self.filing_date})"

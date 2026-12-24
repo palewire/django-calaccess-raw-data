@@ -1,12 +1,16 @@
 """
 Base management command that provides common functionality for the other commands in this app.
 """
+
 import logging
 import os
-from re import sub
+import pathlib
 from datetime import datetime
-from django.utils.termcolors import colorize
+from re import sub
+
 from django.core.management.base import BaseCommand
+from django.utils.termcolors import colorize
+
 from calaccess_raw import get_data_directory
 
 logger = logging.getLogger(__name__)
@@ -42,9 +46,15 @@ class CalAccessCommand(BaseCommand):
         self.tsv_dir = os.path.join(self.data_dir, "tsv")
         self.csv_dir = os.path.join(self.data_dir, "csv")
 
-        os.path.exists(self.data_dir) or os.makedirs(self.data_dir)
-        os.path.exists(self.tsv_dir) or os.makedirs(self.tsv_dir)
-        os.path.exists(self.csv_dir) or os.makedirs(self.csv_dir)
+        pathlib.Path(self.data_dir).exists() or pathlib.Path(self.data_dir).mkdir(
+            parents=True
+        )
+        pathlib.Path(self.tsv_dir).exists() or pathlib.Path(self.tsv_dir).mkdir(
+            parents=True
+        )
+        pathlib.Path(self.csv_dir).exists() or pathlib.Path(self.csv_dir).mkdir(
+            parents=True
+        )
 
         # set path where zip will be downloaded
         self.download_dir = os.path.join(self.data_dir, "download")
@@ -98,8 +108,8 @@ class CalAccessCommand(BaseCommand):
         Calculates how long the command has been running and writes it to stdout.
         """
         duration = datetime.now() - self.start_datetime
-        self.stdout.write("Duration: {}".format(str(duration)))
-        logger.debug("Duration: {}".format(str(duration)))
+        self.stdout.write(f"Duration: {duration!s}")
+        logger.debug(f"Duration: {duration!s}")
 
     def __str__(self):
         return sub(r"(.+\.)*", "", self.__class__.__module__)

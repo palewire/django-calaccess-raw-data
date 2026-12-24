@@ -1,16 +1,15 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Models for storing common tables from the CAL-ACCESS database.
 """
+
 # Models
 from django.db import models
-from calaccess_raw import fields
-from .base import CalAccessBaseModel
 
 # Annotations
-from calaccess_raw import annotations
+from calaccess_raw import annotations, fields
 from calaccess_raw.annotations import DocumentCloud
+
+from .base import CalAccessBaseModel
 
 
 class FilernameCd(CalAccessBaseModel):
@@ -393,7 +392,7 @@ class FilingsCd(CalAccessBaseModel):
         ordering = ("-filing_id",)
 
     def __str__(self):
-        return str("{} ({})".format(self.filing_id, self.get_filing_type_display()))
+        return str(f"{self.filing_id} ({self.get_filing_type_display()})")
 
 
 class HdrCd(CalAccessBaseModel):

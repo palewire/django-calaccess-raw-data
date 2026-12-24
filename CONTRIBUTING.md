@@ -28,12 +28,20 @@ package build.
 make verify
 ```
 
-The tests need no network and no PostgreSQL. They run against an in-memory
-SQLite database and read the saved HTML and CSV files that ship in the package.
-Nothing in the test suite calls the California Secretary of State website, so
-there are no `live` tests. The scrapers read the saved HTML in
-`calaccess_scraped/html/`. Only the proposition committee scraper opens a
-browser (Selenium and Firefox) to download a page that is not saved yet.
+The tests need a running PostgreSQL server, because loading the CAL-ACCESS files
+uses PostgreSQL's COPY command. By default they connect to a database named
+`calaccess_raw` on `localhost:5432` as user `postgres` with password `postgres`
+(the same as CI). Point them somewhere else with `CALACCESS_TEST_DB_NAME`,
+`CALACCESS_TEST_DB_USER`, `CALACCESS_TEST_DB_PASSWORD`, `CALACCESS_TEST_DB_HOST`
+and `CALACCESS_TEST_DB_PORT`. A quick local server:
+
+```sh
+docker run --rm -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=calaccess_raw -p 5432:5432 postgres:18
+```
+
+The tests read the sample files in `example/test-data/` and mock the download.
+Nothing in the test suite calls the real CAL-ACCESS site, so there are no `live`
+tests.
 
 Django 4.2, 5.2 and 6.0 are all tested in CI. To try one locally:
 
@@ -45,11 +53,11 @@ uv run --with "django==5.2.*" pytest
 
 `example/` is a small Django project for trying the app in a browser. Run it
 with `make runserver` or `make shell`. It expects a local PostgreSQL database
-(see `example/project/settings_postgresql.py.template`) and installs
-`psycopg2-binary` from the `example` dependency group.
+(copy `example/settings_local.py.template` to `example/settings_local.py`) and
+installs `psycopg2-binary` from the `example` dependency group.
 
 ## Releasing
 
-The version comes from git tags. A maintainer pushes a tag, then runs
-`make ship` from a clean checkout of that tag with PyPI credentials to build
-and upload the release. Agents must not tag or publish.
+The version comes from git tags. A maintainer pushes a tag, and the `tag-release` job in
+`.github/workflows/tests.yaml` publishes it to PyPI. `make ship` uploads by hand
+from a clean checkout of a tag. Agents must not tag or publish.

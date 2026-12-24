@@ -1,10 +1,13 @@
 """
 Clean a source CAL-ACCESS TSV file and reformat it as a CSV.
 """
-import os
+
 import csv
+import os
+import pathlib
 
 import csvkit
+
 from calaccess_raw.management.commands import CalAccessCommand
 
 
@@ -19,7 +22,7 @@ class Command(CalAccessCommand):
         """
         Adds custom arguments specific to this command.
         """
-        super(Command, self).add_arguments(parser)
+        super().add_arguments(parser)
         parser.add_argument(
             "file_name",
             help="Name of the TSV file to be cleaned and discarded for a CSV",
@@ -36,7 +39,7 @@ class Command(CalAccessCommand):
         """
         Make it happen.
         """
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
 
         # Set all the config options
         self.set_options(options)
@@ -50,7 +53,7 @@ class Command(CalAccessCommand):
 
         # Unless keeping files, remove the raw TSV file
         if not options["keep_file"]:
-            os.remove(self.tsv_path)
+            pathlib.Path(self.tsv_path).unlink()
 
     def set_options(self, options):
         """
@@ -66,7 +69,9 @@ class Command(CalAccessCommand):
         self.log_rows = []
 
         # Make sure the log directory exists
-        os.path.exists(self.log_dir) or os.makedirs(self.log_dir)
+        pathlib.Path(self.log_dir).exists() or pathlib.Path(self.log_dir).mkdir(
+            parents=True
+        )
 
         # Input and output paths
         self.tsv_path = os.path.join(self.tsv_dir, self.file_name)
@@ -78,15 +83,15 @@ class Command(CalAccessCommand):
         self.headers_count = len(self.headers)
 
         # Get the row count
-        with open(self.tsv_path, "r") as tsv_file:
+        with pathlib.Path(self.tsv_path).open() as tsv_file:
             self.row_count = max(sum(1 for line in tsv_file), 0)
 
     def get_headers(self):
         """
         Returns the headers from the TSV file.
         """
-        with open(self.tsv_path, "r") as tsv_file:
-            tsv_reader = csvkit.reader(tsv_file, delimiter=str("\t"))
+        with pathlib.Path(self.tsv_path).open() as tsv_file:
+            tsv_reader = csvkit.reader(tsv_file, delimiter="\t")
             try:
                 return next(tsv_reader)
             except StopIteration:
@@ -96,7 +101,7 @@ class Command(CalAccessCommand):
         """
         Given it a raw list of rows from a TSV, yields cleaned rows for a CSV.
         """
-        with open(self.tsv_path, "rb") as tsv_file:
+        with pathlib.Path(self.tsv_path).open("rb") as tsv_file:
             # Pop the headers out of the TSV file
             next(tsv_file)
 
@@ -131,16 +136,18 @@ class Command(CalAccessCommand):
                     yield csv_line
                 else:
                     # Otherwise log it
-                    self.log_rows.append(
-                        [self.headers_count, csv_field_count, ",".join(csv_line)]
-                    )
+                    self.log_rows.append([
+                        self.headers_count,
+                        csv_field_count,
+                        ",".join(csv_line),
+                    ])
 
     def clean(self):
         """
         Cleans the provided source TSV file and writes it out in CSV format.
         """
         # Create the output object
-        with open(self.csv_path, "w") as csv_file:
+        with pathlib.Path(self.csv_path).open("w") as csv_file:
             # Create the CSV writer
             csv_writer = csvkit.writer(csv_file)
             # Write the headers
@@ -156,7 +163,7 @@ class Command(CalAccessCommand):
                 self.failure(msg.format(len(self.log_rows)))
 
             # Log to the file
-            with open(self.error_log_path, "w") as log_file:
+            with pathlib.Path(self.error_log_path).open("w") as log_file:
                 log_writer = csvkit.writer(log_file, quoting=csv.QUOTE_ALL)
                 log_writer.writerow(["headers", "fields", "value"])
                 log_writer.writerows(self.log_rows)

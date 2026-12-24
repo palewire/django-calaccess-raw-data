@@ -1,31 +1,33 @@
 """Test commands."""
+
 # Files
-import io
+
+# Logging
+import logging
 import os
+import pathlib
 
 # Testing
 import requests_mock
-from django.test import TransactionTestCase
-from django.test.utils import override_settings
 
 # Django etc.
 from django.conf import settings
+from django.test import TransactionTestCase
+from django.test.utils import override_settings
+
 from calaccess_raw import get_model_list
-from calaccess_raw.management.commands.loadcalaccessrawfile import (
-    Command as LoadCommand,
-)
 from calaccess_raw.management.commands.cleancalaccessrawfile import (
     Command as CleanCommand,
-)
-from calaccess_raw.management.commands.extractcalaccessrawfiles import (
-    Command as ExtractCommand,
 )
 from calaccess_raw.management.commands.downloadcalaccessrawdata import (
     Command as DownloadCommand,
 )
-
-# Logging
-import logging
+from calaccess_raw.management.commands.extractcalaccessrawfiles import (
+    Command as ExtractCommand,
+)
+from calaccess_raw.management.commands.loadcalaccessrawfile import (
+    Command as LoadCommand,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -47,7 +49,7 @@ class CommandTestCase(TransactionTestCase):
         """
         Load data into the database before running other tests.
         """
-        super(CommandTestCase, cls).setUpClass()
+        super().setUpClass()
         with requests_mock.Mocker() as m:
             test_zip_path = os.path.join(
                 settings.BASE_DIR,
@@ -73,7 +75,7 @@ class CommandTestCase(TransactionTestCase):
                 "GET",
                 "https://campaignfinance.cdn.sos.ca.gov/dbwebexport.zip",
                 headers=headers,
-                content=io.open(test_zip_path, mode="rb").read(),
+                content=pathlib.Path(test_zip_path).open(mode="rb").read(),
             )
             kwargs = dict(verbosity=3)
             dcmd = DownloadCommand()
@@ -94,7 +96,9 @@ class CommandTestCase(TransactionTestCase):
             ccmd.handle(file_name=name, verbosity=3, keep_file=True)
 
         model_list = [
-            x for x in get_model_list() if os.path.exists(x.objects.get_csv_path())
+            x
+            for x in get_model_list()
+            if pathlib.Path(x.objects.get_csv_path()).exists()
         ]
         for model in model_list:
             lcmd = LoadCommand()

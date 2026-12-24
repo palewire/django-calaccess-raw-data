@@ -1,18 +1,19 @@
 """
 Download, unzip, clean and load the latest CAL-ACCESS database ZIP.
 """
+
 # Files
+# Logging
+import logging
 import os
+import pathlib
 
 # Commands
 from django.core.management import call_command
-from calaccess_raw.management.commands import CalAccessCommand
 
 # Models
 from calaccess_raw import get_model_list
-
-# Logging
-import logging
+from calaccess_raw.management.commands import CalAccessCommand
 
 logger = logging.getLogger(__name__)
 
@@ -28,7 +29,7 @@ class Command(CalAccessCommand):
         """
         Adds custom arguments specific to this command.
         """
-        super(Command, self).add_arguments(parser)
+        super().add_arguments(parser)
         parser.add_argument(
             "--keep-files",
             action="store_true",
@@ -41,7 +42,7 @@ class Command(CalAccessCommand):
         """
         Make it happen.
         """
-        super(Command, self).handle(*args, **options)
+        super().handle(*args, **options)
 
         # set / compute any attributes that multiple class methods need
         self.keep_files = options["keep_files"]
@@ -96,7 +97,9 @@ class Command(CalAccessCommand):
             self.header("Loading data files")
 
         model_list = [
-            x for x in get_model_list() if os.path.exists(x.objects.get_csv_path())
+            x
+            for x in get_model_list()
+            if pathlib.Path(x.objects.get_csv_path()).exists()
         ]
 
         for model in model_list:

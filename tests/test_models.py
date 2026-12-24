@@ -1,19 +1,20 @@
 """
 Tests for the models.py files.
 """
+
 # Testing
+# Logging
+import logging
+
+# Python misc.
+from copy import deepcopy
+
+from django.contrib.admin import AdminSite
 from django.test import TestCase
 
 # Stuff to test
 from calaccess_raw import models
 from calaccess_raw.admin import BaseAdmin
-from django.contrib.admin import AdminSite
-
-# Python misc.
-from copy import deepcopy
-
-# Logging
-import logging
 
 logger = logging.getLogger(__name__)
 

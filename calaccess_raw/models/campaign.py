@@ -1,15 +1,13 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
 """
 Models for storing campaign finance tables from the CAL-ACCESS database.
 """
-# Models
-from calaccess_raw import fields
-from .base import CalAccessBaseModel
 
+# Models
 # Annotations
-from calaccess_raw import annotations
+from calaccess_raw import annotations, fields
 from calaccess_raw.annotations import DocumentCloud
+
+from .base import CalAccessBaseModel
 
 
 class CvrSoCd(CalAccessBaseModel):
@@ -4821,9 +4819,7 @@ original filing and 1 to 999 amendments.",
         ordering = ("-exp_date",)
 
     def __str__(self):
-        return "{} Filing {}, Amendment {}".format(
-            self.form_type, self.filing_id, self.amend_id
-        )
+        return f"{self.form_type} Filing {self.filing_id}, Amendment {self.amend_id}"
 
 
 class S497Cd(CalAccessBaseModel):
@@ -5206,9 +5202,7 @@ for Senate, Assembly, or Board of Equalization races.",
     )
 
     def __str__(self):
-        return "{} Filing {}, Amendment {}".format(
-            self.get_form_type_display(), self.filing_id, self.amend_id
-        )
+        return f"{self.get_form_type_display()} Filing {self.filing_id}, Amendment {self.amend_id}"
 
     class Meta(CalAccessBaseModel.Meta):
         """
