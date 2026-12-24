@@ -1,5 +1,21 @@
+include .codespell-ignore-words.txt
+include .editorconfig
+include .gitattributes
+include .gitignore
+include .pre-commit-config.yaml
+include .python-version
+include AGENTS.md
+include CONTRIBUTING.md
 include LICENSE
+include Makefile
 include README.md
-include .github/CONTRIBUTING.md
-recursive-include calaccess_raw/templates *
-include calaccess_raw/annotations/*.csv
+include SECURITY.md
+include uv.lock
+include zizmor.yml
+include manage.py
+recursive-include .devcontainer *
+recursive-include .github *
+recursive-include calaccess_raw *.csv
+recursive-include example *.py *.html *.template
+recursive-include scripts *.py *.json
+recursive-include tests *.py
