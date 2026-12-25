@@ -22,6 +22,10 @@ class Command(CalAccessCommand):
         """
         super(Command, self).add_arguments(parser)
 
+    # Seconds to wait to connect and then for each chunk of data. This is not a limit
+    # on the whole download, which is over a gigabyte and takes as long as it takes.
+    timeout = (30, 300)
+
     def handle(self, *args, **options):
         """
         Make it happen.
@@ -38,7 +42,9 @@ class Command(CalAccessCommand):
         headers = {
             "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 12_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/103.0.0.0 Safari/537.36"
         }
-        with requests.get(self.url, stream=True, headers=headers) as r:
+        with requests.get(
+            self.url, stream=True, headers=headers, timeout=self.timeout
+        ) as r:
             r.raise_for_status()
             chunk_size = 1024
             with open(self.zip_path, "ab") as fp:

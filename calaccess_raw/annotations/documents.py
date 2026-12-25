@@ -53,7 +53,7 @@ class DocumentCloud(object):
         Returns contents of GET request to /api/documents/[id].json method.
         """
         url = f"https://api.www.documentcloud.org/api/documents/{self.id}"
-        r = requests.get(url)
+        r = requests.get(url, timeout=60)
         return r.content.decode("utf-8")
 
     def _cache_metadata(self):
