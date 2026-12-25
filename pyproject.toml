@@ -115,7 +115,6 @@ ignore = [
     "DTZ005",  # Command timers use naive local time to print "Duration"; no change in output wanted
     "G001",    # One log call uses .format(); the message is the same either way
     "B009",    # getattr with a constant name in calaccess_raw/__init__.py; same behavior either way
-    "PIE794",  # Fixed in its own commit (duplicate DOCUMENTCLOUD_PAGES)
     "F601",    # Fixed in its own commit (duplicate FRM key)
     "B006",    # CalAccessFieldMixin takes documentcloud_pages=[] and never changes it
     "B904",    # Re-raise inside except is kept as written
