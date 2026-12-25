@@ -6,9 +6,10 @@ build-backend = "setuptools.build_meta"
 name = "django-calaccess-raw-data"
 dynamic = ["version"]
 # setup.py never set python_requires. The package is pinned to Django 4.0, which
-# needs Python 3.8 or newer. Django 4.0 does not run on Python 3.13 or newer (it
-# imports the removed cgi module), so in practice this means 3.8 to 3.12.
-requires-python = ">=3.8"
+# needs Python 3.8 or newer, and the package now supports 3.9 and newer. Django 4.0
+# does not run on Python 3.13 or newer (it imports the removed cgi module), so in
+# practice this means 3.9 to 3.12.
+requires-python = ">=3.9"
 # Same five requirements, same pins, as setup.py had.
 dependencies = [
     "django==4.0.*",
@@ -27,7 +28,6 @@ classifiers = [
     "Intended Audience :: Developers",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Framework :: Django",
@@ -84,7 +84,7 @@ version_scheme = "guess-next-dev"
 local_scheme = "no-local-version"
 
 [tool.ruff]
-target-version = "py38"
+target-version = "py39"
 extend-exclude = ["calaccess_raw/migrations", "docs", "example", "manage.py"]
 
 [tool.ruff.lint]
@@ -152,8 +152,8 @@ omit = ["*/__pycache__/*", "calaccess_raw/migrations/*"]
 exclude_lines = ["pragma: no cover", "add_introspection_rules"]
 
 [tool.ty.environment]
-# ty runs on Python 3.12 but checks the code as the oldest supported Python (3.8).
-python-version = "3.8"
+# ty runs on Python 3.12 but checks the code as the oldest supported Python (3.9).
+python-version = "3.9"
 
 [tool.ty.src]
 include = ["calaccess_raw"]
