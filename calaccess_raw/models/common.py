@@ -3,6 +3,7 @@
 """
 Models for storing common tables from the CAL-ACCESS database.
 """
+
 # Models
 from django.db import models
 from calaccess_raw import fields
@@ -353,10 +354,6 @@ class FilingsCd(CalAccessBaseModel):
     """
 
     UNIQUE_KEY = "FILING_ID"
-    DOCUMENTCLOUD_PAGES = [
-        DocumentCloud(id="2711614", start_page=10),
-        DocumentCloud(id="2711614", start_page=75),
-    ]
     filing_id = fields.IntegerField(
         db_column="FILING_ID",
         db_index=True,

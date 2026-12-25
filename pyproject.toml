@@ -1,0 +1,179 @@
+[build-system]
+requires = ["setuptools>=61", "setuptools_scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-calaccess-raw-data"
+dynamic = ["version"]
+# setup.py never set python_requires. The package is pinned to Django 4.0, which
+# needs Python 3.8 or newer. Django 4.0 does not run on Python 3.13 or newer (it
+# imports the removed cgi module), so in practice this means 3.8 to 3.12.
+requires-python = ">=3.8"
+# Same five requirements, same pins, as setup.py had.
+dependencies = [
+    "django==4.0.*",
+    "django-postgres-copy",
+    "requests",
+    "csvkit",
+    "django-internetarchive-storage",
+]
+authors = [{ name = "Ben Welsh", email = "b@palewi.re" }]
+description = "A Django app to download, extract and load campaign finance and lobbying activity data from the California Secretary of State's CAL-ACCESS database"
+license = { text = "MIT" }
+readme = { file = "README.md", content-type = "text/markdown" }
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Framework :: Django",
+    "Framework :: Django :: 4",
+    "License :: OSI Approved :: MIT License",
+]
+
+[project.urls]
+Homepage = "http://django-calaccess.californiacivicdata.org/"
+Project = "https://www.californiacivicdata.org/"
+Documentation = "https://django-calaccess.californiacivicdata.org/"
+Funding = "https://www.californiacivicdata.org/about/"
+Source = "https://github.com/palewire/django-calaccess-raw-data"
+Testing = "https://github.com/palewire/django-calaccess-raw-data/actions/workflows/tests.yaml"
+Tracker = "https://github.com/palewire/django-calaccess-raw-data/issues"
+
+[dependency-groups]
+# Development tools. They run on the Python in .python-version (3.12), which the
+# library supports, so one environment serves the library and the tools.
+dev = [
+    "check-manifest",
+    "check-wheel-contents",
+    "click",
+    "deptry",
+    "pre-commit",
+    "ruff",
+    "setuptools-scm",
+    "twine",
+    "ty",
+    "zizmor",
+]
+test = [
+    "psycopg2-binary",
+    "pytest",
+    "pytest-cov",
+    "pytest-django",
+    "pytest-timeout",
+    "requests-mock",
+]
+# Only for running the example project in example/ against PostgreSQL.
+example = [
+    "psycopg2-binary",
+]
+
+[tool.setuptools]
+include-package-data = true
+zip-safe = false
+
+[tool.setuptools.packages.find]
+include = ["calaccess_raw*"]
+
+[tool.setuptools_scm]
+version_scheme = "guess-next-dev"
+local_scheme = "no-local-version"
+
+[tool.ruff]
+target-version = "py38"
+extend-exclude = ["calaccess_raw/migrations", "docs", "example", "manage.py"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle
+    "F",   # pyflakes
+    "B",   # flake8-bugbear
+    "W",   # pycodestyle warnings
+    "S",   # flake8-bandit - security issues
+    "DTZ", # flake8-datetimez
+    "G",   # flake8-logging-format
+    "LOG", # flake8-logging
+    "PIE", # flake8-pie
+    "RUF", # ruff-specific rules
+]
+ignore = [
+    "E501",    # Line length
+    "S101",    # Allow assert
+    "RUF001",  # Allow for curly quotes
+    "RUF005",  # Allow for adding lists
+]
+
+[tool.ruff.lint.per-file-ignores]
+# These stay unfixed on purpose: each fix would change behavior, so each is its own change.
+"calaccess_raw/**" = [
+    "RUF012",  # Django model and admin class attributes are lists and dicts by design
+    "RUF022",  # The __all__ lists keep their grouped order, which mirrors the CAL-ACCESS table groups
+    "DTZ005",  # Command timers use naive local time to print "Duration"; no change in output wanted
+    "G001",    # One log call uses .format(); the message is the same either way
+    "B009",    # getattr with a constant name in calaccess_raw/__init__.py; same behavior either way
+    "B006",    # CalAccessFieldMixin takes documentcloud_pages=[] and never changes it
+    "B904",    # Re-raise inside except is kept as written
+]
+"tests/*" = [
+    "RUF012",  # Test class attributes are plain lists
+    "B018",    # Tests call model methods and properties only to prove they do not crash
+    "S105",    # Possible hardcoded password
+    "S108",    # Temp directory
+    "B007",    # Unused loop variable kept as written
+]
+
+[tool.pytest.ini_options]
+addopts = ["--strict-config", "--strict-markers", "--durations=10", "--durations-min=1.0"]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+pythonpath = ["."]
+testpaths = ["tests"]
+norecursedirs = ["tests/tooling"]
+python_files = "test_*.py"
+timeout = 120
+xfail_strict = true
+markers = [
+    "unit: Unit tests",
+    "component: Component tests",
+    "integration: Integration tests",
+    "e2e: End-to-end tests",
+]
+
+[tool.coverage.run]
+source = ["calaccess_raw"]
+branch = true
+relative_files = true
+omit = ["*/__pycache__/*", "calaccess_raw/migrations/*"]
+
+[tool.coverage.report]
+exclude_lines = ["pragma: no cover", "add_introspection_rules"]
+
+[tool.ty.environment]
+# ty runs on Python 3.12 but checks the code as the oldest supported Python (3.8).
+python-version = "3.8"
+
+[tool.ty.src]
+include = ["calaccess_raw"]
+exclude = ["calaccess_raw/migrations/**", "**/__pycache__"]
+
+# CalAccessBaseModel is an abstract base class. Django adds _meta when a subclass is
+# built, and the class docstring is always set, but ty cannot see either.
+[[tool.ty.overrides]]
+include = ["calaccess_raw/models/base.py"]
+
+[tool.ty.overrides.rules]
+missing-attribute = "ignore"
+missing-union-attribute = "ignore"
+invalid-argument-type = "ignore"
+
+[tool.deptry]
+extend_exclude = ["example", "docs", "tests"]
+
+[tool.deptry.per_rule_ignores]
+# Kept so installs stay the same as before the move.
+DEP002 = ["pytz", "selenium"]
+# The scripts/ helpers run only in development.
+DEP004 = ["click"]

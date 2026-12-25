@@ -1,6 +1,7 @@
 """
-Tests the adminstration panel configuration.
+Tests the administration panel configuration.
 """
+
 # Testing
 from django.test import TestCase
 
@@ -17,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 class AdminTestCase(TestCase):
     """
-    Tests the adminstration panel configuration.
+    Tests the administration panel configuration.
     """
 
     def test_models(self):

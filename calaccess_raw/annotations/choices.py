@@ -21,6 +21,7 @@ pages in our models, like so:
     documentcloud_pages=look_ups.DOCS['office_codes'],
 
 """
+
 from .documents import DocumentCloud
 
 DOCS = {
@@ -75,7 +76,6 @@ LOBBYING_ENTITY_CODES = {
     # for CVR2 records (includes FRM)
     "AGY": "State Agency",
     "EMP": "Employer",
-    "FRM": "Lobbying Firm",
     "MBR": "Member of Associaton",
     "OFF": "Officer",
     "OWN": "Owner",

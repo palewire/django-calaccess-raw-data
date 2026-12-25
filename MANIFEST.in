@@ -1,5 +1,31 @@
+include .codespell-ignore-words.txt
+include .editorconfig
+include .gitignore
+include .pre-commit-config.yaml
+include .python-version
+include AGENTS.md
 include LICENSE
+include Makefile
 include README.md
-include .github/CONTRIBUTING.md
+include SECURITY.md
+include uv.lock
+include zizmor.yml
+include manage.py
+recursive-include .devcontainer *
+recursive-include .github *
+recursive-include calaccess_raw *.csv
 recursive-include calaccess_raw/templates *
-include calaccess_raw/annotations/*.csv
+recursive-include docs *
+recursive-include example *.py *.html *.template *.json *.csv *.zip *.md *.rst
+recursive-include scripts *.py *.json
+recursive-include tests *.py
+prune example/test-data/csv
+prune example/test-data/tsv
+prune example/test-data/log
+prune example/test-data/download
+prune example/test-data/.media
+prune example/.media
+prune example/.static
+global-exclude *.pyc
+global-exclude __pycache__
+exclude example/.documentcloud_metadata/2753585.json

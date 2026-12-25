@@ -3,6 +3,7 @@
 """
 Custom administration panels for lobbying models.
 """
+
 from django.contrib import admin
 from calaccess_raw import models
 from .base import BaseAdmin

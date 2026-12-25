@@ -3,6 +3,7 @@
 """
 Base models for tables from the CAL-ACCESS database.
 """
+
 # Text
 import textwrap
 

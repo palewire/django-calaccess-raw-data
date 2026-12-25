@@ -1,6 +1,7 @@
 """
 Custom managers for working with CAL-ACCESS data.
 """
+
 import os
 import calaccess_raw
 from postgres_copy import CopyManager

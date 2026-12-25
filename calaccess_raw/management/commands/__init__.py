@@ -1,6 +1,7 @@
 """
 Base management command that provides common functionality for the other commands in this app.
 """
+
 import logging
 import os
 from re import sub

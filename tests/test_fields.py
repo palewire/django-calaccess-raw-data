@@ -1,6 +1,7 @@
 """
 Tests for custom database fields.
 """
+
 # Testing
 from django.test import TestCase
 
