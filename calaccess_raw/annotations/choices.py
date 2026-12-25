@@ -76,7 +76,6 @@ LOBBYING_ENTITY_CODES = {
     # for CVR2 records (includes FRM)
     "AGY": "State Agency",
     "EMP": "Employer",
-    "FRM": "Lobbying Firm",
     "MBR": "Member of Associaton",
     "OFF": "Officer",
     "OWN": "Owner",
