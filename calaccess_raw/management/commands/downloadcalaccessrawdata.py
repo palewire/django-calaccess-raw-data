@@ -38,7 +38,7 @@ class Command(CalAccessCommand):
         headers = {
             "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 12_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/103.0.0.0 Safari/537.36"
         }
-        with requests.get(self.url, stream=True, headers=headers, verify=False) as r:
+        with requests.get(self.url, stream=True, headers=headers) as r:
             r.raise_for_status()
             chunk_size = 1024
             with open(self.zip_path, "ab") as fp:
