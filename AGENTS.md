@@ -39,12 +39,12 @@ Dependencies are locked in `uv.lock`. Runtime dependencies go in
 
 **Do not change the supported levels without a clear request from Ben.** This
 package is fragile and is kept on exactly the levels it had before the move to
-the template: Python 3.8 and newer (CI tests 3.8 to 3.12), Django `==4.0.*`, and
+the template: Python 3.9 and newer (CI tests 3.9 to 3.12), Django `==4.0.*`, and
 PostgreSQL. Django 4.0 does not run on Python 3.13 or newer (it imports the
 removed `cgi` module), so those versions are not supported. The development
 tools (Ruff, ty, pre-commit and so on) run on the Python in `.python-version`
 (3.12), which the package also supports, so one environment serves both. Do not
-use syntax newer than Python 3.8 in `calaccess_raw/`.
+use syntax newer than Python 3.9 in `calaccess_raw/`.
 
 The version comes from git tags through `setuptools_scm`. Never edit a version
 number by hand, and never create tags or releases without human approval.
@@ -61,12 +61,12 @@ site and the repository has no `live` tests or live-test workflow. Never add a
 test that downloads the real files; if one is ever needed, mark it
 `@pytest.mark.live` and add a manual workflow.
 
-CI runs the suite on Python 3.8, 3.9, 3.10, 3.11 and 3.12, always with Django
-4.0. To try one Python locally, for example 3.8:
+CI runs the suite on Python 3.9, 3.10, 3.11 and 3.12, always with Django
+4.0. To try one Python locally, for example 3.9:
 
 ```sh
-make install-test UV_PYTHON=3.8
-make test UV_PYTHON=3.8
+make install-test UV_PYTHON=3.9
+make test UV_PYTHON=3.9
 ```
 
 `make test-tooling` runs the tests for the helper scripts in `scripts/` (they
@@ -208,7 +208,7 @@ publications without explicit human approval.
 - The package predates the template's docstring and type-hint rules, and its model
   docstrings are published as documentation, so Ruff does not check docstring style
   or type hints here. Write Google-style docstrings with type hints in new code
-  anyway (short forms only where Python 3.8 allows them: use `from __future__ import
+  anyway (short forms only where Python 3.9 allows them: use `from __future__ import
   annotations` or `typing` names).
 - Use the configured Ruff and ty checks; do not introduce duplicate tooling
   without a project need.
