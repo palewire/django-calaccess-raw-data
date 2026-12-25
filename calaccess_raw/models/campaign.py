@@ -3,6 +3,7 @@
 """
 Models for storing campaign finance tables from the CAL-ACCESS database.
 """
+
 # Models
 from calaccess_raw import fields
 from .base import CalAccessBaseModel

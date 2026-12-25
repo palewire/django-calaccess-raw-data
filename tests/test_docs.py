@@ -3,6 +3,7 @@
 """
 Tests how thoroughly the CAL-ACCESS database has been documented.
 """
+
 # Testing
 from django.test import TestCase
 
@@ -83,7 +84,6 @@ class DocumentationTestCase(TestCase):
         results = []
         # Loop through the models
         for m in get_model_list():
-
             # Verify the model has a UNIQUE_KEY attribute
             exists = m().UNIQUE_KEY is not None
 
@@ -186,14 +186,12 @@ class DocumentationTestCase(TestCase):
         model_list = [x for x in get_model_list() if x.__name__ not in exceptions]
 
         for m in model_list:
-
             if m().DOCUMENTCLOUD_PAGES:
                 cal_access_tables = False
                 map_cal_format = False
 
                 # cycle through objs, checking for IDs
                 for doc_pages in m().DOCUMENTCLOUD_PAGES:
-
                     if doc_pages.id == "2711614-CalAccessTablesWeb":
                         cal_access_tables = True
                     elif doc_pages.id == "2711616-MapCalFormat2Fields":

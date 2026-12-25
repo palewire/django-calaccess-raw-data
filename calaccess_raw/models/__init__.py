@@ -3,6 +3,7 @@
 """
 Import all of the models from submodules and thread them together.
 """
+
 from calaccess_raw.models.base import CalAccessBaseModel
 from calaccess_raw.models.campaign import (
     CvrSoCd,

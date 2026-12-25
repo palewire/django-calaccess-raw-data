@@ -1,6 +1,7 @@
 """
 A hodgepodge of utilities related to the app's settings and configuration.
 """
+
 import os
 from django.conf import settings
 

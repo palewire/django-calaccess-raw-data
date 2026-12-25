@@ -1,6 +1,7 @@
 """
 Configuration of the Django app.
 """
+
 from django.apps import AppConfig
 
 

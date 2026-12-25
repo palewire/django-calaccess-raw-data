@@ -33,4 +33,10 @@ example/settings_local.py
 jupyter_notebooks
 example/.documentcloud_metadata/2753585.json
 django.log
-.python-version
+.env.worktree
+.venv/
+.ruff_cache/
+.ty/
+.pytest_cache/
+.claude/skills
+htmlcov/

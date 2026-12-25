@@ -1,6 +1,7 @@
 """
 Tests for the utilities storied in app's __init__.py file.
 """
+
 # Testing
 from django.test import TestCase
 from django.test.utils import override_settings

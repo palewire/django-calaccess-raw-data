@@ -3,6 +3,7 @@
 """
 Models for storing lobbying activity tables from the CAL-ACCESS database.
 """
+
 # Models
 from django.db import models
 from calaccess_raw import fields

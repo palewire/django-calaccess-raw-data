@@ -42,3 +42,51 @@ Its primary focus is refining CAL-ACCESS, the jumbled, dirty and difficult gover
 In 2015 the coalition was named a winner of the Knight News Challenge and awarded $250,000 in philanthropic funding from the Knight Foundation, the Democracy Fund, the William and Flora Hewlett Foundation and the Rita Allen Foundation.
 
 Read more at [californiacivicdata.org](http://www.californiacivicdata.org)
+
+## Development setup
+
+Clone the repository and prepare the checkout. It works in the main checkout or a
+linked worktree, and installs the locked dependencies with [uv](https://docs.astral.sh/uv/).
+
+```sh
+make setup
+```
+
+Install pre-commit to run quick automatic fixes against your work.
+
+```sh
+uv run pre-commit install
+```
+
+Run the fast, non-mutating checks (lint, format, types, dependencies, workflows) and the full local suite:
+
+```sh
+make check
+make verify
+```
+
+The tests need a running PostgreSQL server, because loading the CAL-ACCESS files
+uses PostgreSQL's COPY command. By default they connect to a database named
+`calaccess_raw` on `localhost:5432` as user `postgres` with password `postgres`
+(the same as CI). Point them somewhere else with `CALACCESS_TEST_DB_NAME`,
+`CALACCESS_TEST_DB_USER`, `CALACCESS_TEST_DB_PASSWORD`, `CALACCESS_TEST_DB_HOST`
+and `CALACCESS_TEST_DB_PORT`. A quick local server:
+
+```sh
+docker run --rm -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=calaccess_raw -p 5432:5432 postgres
+```
+
+The tests read the sample files in `example/test-data/` and mock the download.
+Nothing in the test suite calls the real CAL-ACCESS site.
+
+This package stays on Django 4.0 and Python 3.8 to 3.12 on purpose (Django 4.0
+does not run on 3.13 or newer). To try one Python, for example 3.8, run
+`make install-test UV_PYTHON=3.8` then `make test UV_PYTHON=3.8`.
+
+The example project in `example/` is for trying the app by hand. `make bootstrap`
+sets it up and starts it (it needs PostgreSQL and the `example` dependency group).
+
+## Releasing
+
+The version comes from git tags. A maintainer pushes a tag, and the `tag-release`
+job in `.github/workflows/tests.yaml` publishes it to PyPI. Agents must not tag or publish.

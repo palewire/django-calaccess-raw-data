@@ -3,6 +3,7 @@
 """
 Utilities for representing DocumentCloud documents.
 """
+
 import os
 import json
 import requests

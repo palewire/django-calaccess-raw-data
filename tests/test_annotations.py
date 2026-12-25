@@ -1,6 +1,7 @@
 """
 Tests annotations of the data.
 """
+
 # Testing
 from django.test import TestCase
 
