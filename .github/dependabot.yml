@@ -1,30 +1,60 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://help.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
+# Dependabot settings. The standard is documented in AGENTS.md
+# in palewire/python-open-source-template.
 
 version: 2
 updates:
   - package-ecosystem: "uv"
     directory: "/"
+    # Frozen: this project is deliberately pinned. Security alerts only.
+    open-pull-requests-limit: 0
     schedule:
       interval: "monthly"
+      time: "06:00"
+      timezone: "Etc/UTC"
+    # Wait a week before taking a new release. Security fixes do not wait.
+    cooldown:
+      default-days: 7
+    # Major updates are left out, so each gets its own pull request.
     groups:
       python-dependencies:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
     ignore:
       # The package is pinned to Django 4.0.* on purpose. Moving Django is a
       # decision for the maintainer, not an automatic bump.
       - dependency-name: "django"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: "docker"
+    directory: "/.devcontainer"
+    # Frozen: this project is deliberately pinned. Security alerts only.
+    open-pull-requests-limit: 0
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
       time: "06:00"
       timezone: "Etc/UTC"
+    # Wait a week before taking a new release. Security fixes do not wait.
+    cooldown:
+      default-days: 7
+    # Major updates are left out, so each gets its own pull request.
+    groups:
+      docker-dependencies:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    # Frozen: this project is deliberately pinned. Security alerts only.
+    open-pull-requests-limit: 0
+    schedule:
+      interval: "monthly"
+      time: "06:00"
+      timezone: "Etc/UTC"
+    # Wait a week before taking a new release. Security fixes do not wait.
+    cooldown:
+      default-days: 7
+    # Major updates are left out, so each gets its own pull request.
     groups:
       github-actions:
         patterns: ["*"]
+        update-types: ["minor", "patch"]
