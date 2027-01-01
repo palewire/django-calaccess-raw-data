@@ -5,10 +5,9 @@ version: 2
 updates:
   - package-ecosystem: "uv"
     directory: "/"
-    # Frozen: this project is deliberately pinned. Security alerts only.
-    open-pull-requests-limit: 0
     schedule:
-      interval: "monthly"
+      interval: "weekly"
+      day: "monday"
       time: "06:00"
       timezone: "Etc/UTC"
     # Wait a week before taking a new release. Security fixes do not wait.
@@ -19,18 +18,12 @@ updates:
       python-dependencies:
         patterns: ["*"]
         update-types: ["minor", "patch"]
-    ignore:
-      # The package is pinned to Django 4.0.* on purpose. Moving Django is a
-      # decision for the maintainer, not an automatic bump.
-      - dependency-name: "django"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: "docker"
     directory: "/.devcontainer"
-    # Frozen: this project is deliberately pinned. Security alerts only.
-    open-pull-requests-limit: 0
     schedule:
-      interval: "monthly"
+      interval: "weekly"
+      day: "monday"
       time: "06:00"
       timezone: "Etc/UTC"
     # Wait a week before taking a new release. Security fixes do not wait.
@@ -44,10 +37,9 @@ updates:
 
   - package-ecosystem: "github-actions"
     directory: "/"
-    # Frozen: this project is deliberately pinned. Security alerts only.
-    open-pull-requests-limit: 0
     schedule:
-      interval: "monthly"
+      interval: "weekly"
+      day: "monday"
       time: "06:00"
       timezone: "Etc/UTC"
     # Wait a week before taking a new release. Security fixes do not wait.

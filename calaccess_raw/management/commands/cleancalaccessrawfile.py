@@ -5,7 +5,6 @@ Clean a source CAL-ACCESS TSV file and reformat it as a CSV.
 import os
 import csv
 
-import csvkit
 from calaccess_raw.management.commands import CalAccessCommand
 
 
@@ -79,19 +78,16 @@ class Command(CalAccessCommand):
         self.headers_count = len(self.headers)
 
         # Get the row count
-        with open(self.tsv_path, "r") as tsv_file:
-            self.row_count = max(sum(1 for line in tsv_file), 0)
+        with open(self.tsv_path, "rb") as tsv_file:
+            self.row_count = sum(1 for line in tsv_file)
 
     def get_headers(self):
         """
         Returns the headers from the TSV file.
         """
-        with open(self.tsv_path, "r") as tsv_file:
-            tsv_reader = csvkit.reader(tsv_file, delimiter=str("\t"))
-            try:
-                return next(tsv_reader)
-            except StopIteration:
-                return []
+        with open(self.tsv_path, encoding="ascii", errors="replace") as tsv_file:
+            tsv_reader = csv.reader(tsv_file, delimiter="\t")
+            return next(tsv_reader, [])
 
     def _convert_tsv(self):
         """
@@ -141,13 +137,13 @@ class Command(CalAccessCommand):
         Cleans the provided source TSV file and writes it out in CSV format.
         """
         # Create the output object
-        with open(self.csv_path, "w") as csv_file:
+        with open(self.csv_path, "w", encoding="utf-8", newline="") as csv_file:
             # Create the CSV writer
-            csv_writer = csvkit.writer(csv_file)
+            csv_writer = csv.writer(csv_file, lineterminator="\n")
             # Write the headers
             csv_writer.writerow(self.headers)
             # Write out the rows
-            [csv_writer.writerow(row) for row in self._convert_tsv()]
+            csv_writer.writerows(self._convert_tsv())
 
         # Log errors if there are any
         if self.log_rows:
@@ -157,7 +153,11 @@ class Command(CalAccessCommand):
                 self.failure(msg.format(len(self.log_rows)))
 
             # Log to the file
-            with open(self.error_log_path, "w") as log_file:
-                log_writer = csvkit.writer(log_file, quoting=csv.QUOTE_ALL)
+            with open(
+                self.error_log_path, "w", encoding="utf-8", newline=""
+            ) as log_file:
+                log_writer = csv.writer(
+                    log_file, lineterminator="\n", quoting=csv.QUOTE_ALL
+                )
                 log_writer.writerow(["headers", "fields", "value"])
                 log_writer.writerows(self.log_rows)

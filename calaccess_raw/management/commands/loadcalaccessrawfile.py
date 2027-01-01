@@ -5,8 +5,8 @@ Load clean CAL-ACCESS CSV file into a database model.
 """
 
 # Files
+import csv
 import os
-from csvkit import reader
 
 # Django config
 from django.apps import apps
@@ -71,7 +71,7 @@ class Command(CalAccessCommand):
         self.database = router.db_for_write(model=self.model)
 
         # Get the row count from the source CSV
-        with open(self.csv, "r") as infile:
+        with open(self.csv, encoding="utf-8") as infile:
             self.csv_row_count = max(sum(1 for line in infile) - 1, 0)
 
         # Quit if the CSV is empty.
@@ -81,8 +81,8 @@ class Command(CalAccessCommand):
             return
 
         # Get the headers from the source CSV
-        with open(self.csv, "r") as infile:
-            csv_reader = reader(infile)
+        with open(self.csv, encoding="utf-8", newline="") as infile:
+            csv_reader = csv.reader(infile)
             self.csv_headers = next(csv_reader)
 
         # Load table
@@ -113,7 +113,6 @@ class Command(CalAccessCommand):
 
         # check the kind of database before calling db-specific load method
         if engine in (
-            "django.db.backends.postgresql_psycopg2",
             "django.db.backends.postgresql",
             "django.contrib.gis.db.backends.postgis",
         ):
@@ -138,4 +137,12 @@ class Command(CalAccessCommand):
         )
 
         # Load the data
-        self.model.objects.from_csv(self.csv, model_mapping, using=self.database)
+        # Drop indexes during the load and rebuild them after, which is faster
+        # for a full reload. django-postgres-copy 3 no longer does this by default.
+        self.model.objects.from_csv(
+            self.csv,
+            model_mapping,
+            using=self.database,
+            drop_constraints=True,
+            drop_indexes=True,
+        )

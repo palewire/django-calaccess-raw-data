@@ -5,18 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "django-calaccess-raw-data"
 dynamic = ["version"]
-# setup.py never set python_requires. The package is pinned to Django 4.0, which
-# needs Python 3.8 or newer, and the package now supports 3.9 and newer. Django 4.0
-# does not run on Python 3.13 or newer (it imports the removed cgi module), so in
-# practice this means 3.9 to 3.12.
-requires-python = ">=3.9"
-# Same five requirements, same pins, as setup.py had.
+requires-python = ">=3.11"
 dependencies = [
-    "django==4.0.*",
-    "django-postgres-copy",
+    "django>=5.2,<6.2",
+    # The psycopg extra installs psycopg 3.
+    "django-postgres-copy[psycopg]>=3.0,<4",
     "requests",
-    "csvkit",
-    "django-internetarchive-storage",
 ]
 authors = [{ name = "Ben Welsh", email = "b@palewi.re" }]
 description = "A Django app to download, extract and load campaign finance and lobbying activity data from the California Secretary of State's CAL-ACCESS database"
@@ -28,10 +22,14 @@ classifiers = [
     "Intended Audience :: Developers",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Framework :: Django",
-    "Framework :: Django :: 4",
+    "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Framework :: Django :: 6.1",
     "License :: OSI Approved :: MIT License",
 ]
 
@@ -60,16 +58,16 @@ dev = [
     "zizmor",
 ]
 test = [
-    "psycopg2-binary",
+    # Used by tests/test_docs.py to print its documentation tables.
+    "agate",
     "pytest",
     "pytest-cov",
     "pytest-django",
     "pytest-timeout",
     "requests-mock",
-]
-# Only for running the example project in example/ against PostgreSQL.
+]# Only for the extra commands in the example project in example/.
 example = [
-    "psycopg2-binary",
+    "agate",
 ]
 
 [tool.setuptools]
@@ -84,7 +82,7 @@ version_scheme = "guess-next-dev"
 local_scheme = "no-local-version"
 
 [tool.ruff]
-target-version = "py39"
+target-version = "py311"
 extend-exclude = ["calaccess_raw/migrations", "docs", "example", "manage.py"]
 
 [tool.ruff.lint]
@@ -152,8 +150,8 @@ omit = ["*/__pycache__/*", "calaccess_raw/migrations/*"]
 exclude_lines = ["pragma: no cover", "add_introspection_rules"]
 
 [tool.ty.environment]
-# ty runs on Python 3.12 but checks the code as the oldest supported Python (3.9).
-python-version = "3.9"
+# ty runs on Python 3.12 but checks the code as the oldest supported Python (3.11).
+python-version = "3.11"
 
 [tool.ty.src]
 include = ["calaccess_raw"]
@@ -173,7 +171,5 @@ invalid-argument-type = "ignore"
 extend_exclude = ["example", "docs", "tests"]
 
 [tool.deptry.per_rule_ignores]
-# Kept so installs stay the same as before the move.
-DEP002 = ["pytz", "selenium"]
 # The scripts/ helpers run only in development.
 DEP004 = ["click"]

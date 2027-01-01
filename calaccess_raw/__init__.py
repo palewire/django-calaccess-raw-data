@@ -5,8 +5,6 @@ A hodgepodge of utilities related to the app's settings and configuration.
 import os
 from django.conf import settings
 
-default_app_config = "calaccess_raw.apps.CalAccessRawConfig"
-
 
 def get_data_directory():
     """

@@ -2,6 +2,8 @@
 
 UV ?= uv
 UV_PYTHON ?=
+# For example DJANGO=5.2 runs the tests on the latest Django 5.2.
+DJANGO ?=
 PYTHON ?= python3
 PACKAGE ?= calaccess_raw
 COVERAGE_FAIL_UNDER ?= 80
@@ -90,10 +92,10 @@ suppression-check: ## Fail if lint or type-check suppressions grew past the base
 manifest-check: ## Check source distribution contents
 	$(RUN) check-manifest
 
-test: ## Run tests serially
-	$(RUN) pytest $(TEST_ARGS)
+test: ## Run tests serially (DJANGO=5.2 to pick a Django series)
+	$(RUN) $(if $(DJANGO),--with "django==$(DJANGO).*") pytest $(TEST_ARGS)
 
-test-tooling: ## Run the tests for the development scripts (needs Python 3.9 or newer; 3.12 is the project default)
+test-tooling: ## Run the tests for the development scripts (needs Python 3.11 or newer; 3.12 is the project default)
 	$(RUN) pytest tests/tooling scripts --doctest-modules -o addopts="" -o norecursedirs=""
 
 test-serial: test ## Run tests without parallel workers
