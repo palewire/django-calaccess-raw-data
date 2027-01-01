@@ -113,6 +113,7 @@ class Command(CalAccessCommand):
 
         # check the kind of database before calling db-specific load method
         if engine in (
+            "django.db.backends.postgresql_psycopg2",
             "django.db.backends.postgresql",
             "django.contrib.gis.db.backends.postgis",
         ):
