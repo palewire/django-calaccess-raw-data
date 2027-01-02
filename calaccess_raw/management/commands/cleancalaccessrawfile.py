@@ -85,7 +85,7 @@ class Command(CalAccessCommand):
         """
         Returns the headers from the TSV file.
         """
-        with open(self.tsv_path, encoding="ascii", errors="replace") as tsv_file:
+        with open(self.tsv_path, encoding="utf-8", errors="replace") as tsv_file:
             tsv_reader = csv.reader(tsv_file, delimiter="\t")
             return next(tsv_reader, [])
 
@@ -99,8 +99,9 @@ class Command(CalAccessCommand):
 
             # Loop through all the rows
             for tsv_line in tsv_file:
-                # Decode the line for testing
-                tsv_line = tsv_line.decode("ascii", "replace")
+                # The state publishes UTF-8. Any byte that is not valid UTF-8
+                # becomes U+FFFD, so one bad byte cannot stop the whole file.
+                tsv_line = tsv_line.decode("utf-8", "replace")
 
                 # If the line is empty skip it
                 if not tsv_line.strip():
