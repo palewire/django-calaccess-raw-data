@@ -11,6 +11,8 @@ listed.
 
 ## [Unreleased]
 
+## [6.0.0] - 2027-01-02
+
 ### Added
 
 - Support Django 5.2, 6.0 and 6.1, and django-postgres-copy 3 with psycopg 3 ([#1550]).
@@ -328,7 +330,8 @@ No release notes were written.
 
 Fixed setup.py bug
 
-[Unreleased]: https://github.com/palewire/django-calaccess-raw-data/compare/5.0.7...HEAD
+[Unreleased]: https://github.com/palewire/django-calaccess-raw-data/compare/6.0.0...HEAD
+[6.0.0]: https://github.com/palewire/django-calaccess-raw-data/releases/tag/6.0.0
 [5.0.7]: https://github.com/palewire/django-calaccess-raw-data/releases/tag/5.0.7
 [5.0.6]: https://github.com/palewire/django-calaccess-raw-data/releases/tag/5.0.6
 [5.0.5]: https://github.com/palewire/django-calaccess-raw-data/releases/tag/5.0.5
