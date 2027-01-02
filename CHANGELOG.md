@@ -11,6 +11,8 @@ listed.
 
 ## [Unreleased]
 
+## [6.0.0] - 2027-01-02
+
 ### Added
 
 - Support Django 5.2, 6.0 and 6.1, and django-postgres-copy 3 with psycopg 3 ([#1550]).
