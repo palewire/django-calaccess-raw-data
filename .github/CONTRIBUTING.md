@@ -90,3 +90,5 @@ sets it up and starts it (it needs PostgreSQL and the `example` dependency group
 
 The version comes from git tags. A maintainer pushes a tag, and the `tag-release`
 job in `.github/workflows/tests.yaml` publishes it to PyPI. Agents must not tag or publish.
+The steps are in [RELEASING.md](../RELEASING.md). Notable changes go under
+`Unreleased` in [CHANGELOG.md](../CHANGELOG.md).

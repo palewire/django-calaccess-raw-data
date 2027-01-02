@@ -1,10 +1,12 @@
-# Dependabot settings. The standard is documented in AGENTS.md
-# in palewire/python-open-source-template.
+# Dependabot settings. The standard is documented in AGENTS.md of
+# palewire/python-open-source-template (see issue #358).
 
 version: 2
 updates:
   - package-ecosystem: "uv"
     directory: "/"
+    # Frozen: this project is deliberately pinned. Security alerts only.
+    open-pull-requests-limit: 0
     schedule:
       interval: "weekly"
       day: "monday"
@@ -21,6 +23,8 @@ updates:
 
   - package-ecosystem: "docker"
     directory: "/.devcontainer"
+    # Frozen: this project is deliberately pinned. Security alerts only.
+    open-pull-requests-limit: 0
     schedule:
       interval: "weekly"
       day: "monday"
@@ -37,6 +41,8 @@ updates:
 
   - package-ecosystem: "github-actions"
     directory: "/"
+    # Frozen: this project is deliberately pinned. Security alerts only.
+    open-pull-requests-limit: 0
     schedule:
       interval: "weekly"
       day: "monday"
