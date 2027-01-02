@@ -79,9 +79,9 @@ docker run --rm -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=calaccess_raw -p 54
 The tests read the sample files in `example/test-data/` and mock the download.
 Nothing in the test suite calls the real CAL-ACCESS site.
 
-This package stays on Django 4.0 and Python 3.8 to 3.12 on purpose (Django 4.0
-does not run on 3.13 or newer). To try one Python, for example 3.8, run
-`make install-test UV_PYTHON=3.8` then `make test UV_PYTHON=3.8`.
+This package supports Python 3.11 to 3.14 with Django 5.2, 6.0 and 6.1. To try
+one pair, run `make install-test UV_PYTHON=3.11` and then
+`make test UV_PYTHON=3.11 DJANGO=5.2`.
 
 The example project in `example/` is for trying the app by hand. `make bootstrap`
 sets it up and starts it (it needs PostgreSQL and the `example` dependency group).

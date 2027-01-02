@@ -46,7 +46,7 @@ class Command(CalAccessCommand):
             self.url, stream=True, headers=headers, timeout=self.timeout
         ) as r:
             r.raise_for_status()
-            chunk_size = 1024
+            chunk_size = 1024 * 1024
             with open(self.zip_path, "ab") as fp:
                 for chunk in r.iter_content(chunk_size=chunk_size):
                     fp.write(chunk)

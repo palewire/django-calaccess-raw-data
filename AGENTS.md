@@ -37,14 +37,15 @@ Dependencies are locked in `uv.lock`. Runtime dependencies go in
 `[project].dependencies`. Development, test and example tools go in
 `[dependency-groups]`.
 
-**Do not change the supported levels without a clear request from Ben.** This
-package is fragile and is kept on exactly the levels it had before the move to
-the template: Python 3.9 and newer (CI tests 3.9 to 3.12), Django `==4.0.*`, and
-PostgreSQL. Django 4.0 does not run on Python 3.13 or newer (it imports the
-removed `cgi` module), so those versions are not supported. The development
-tools (Ruff, ty, pre-commit and so on) run on the Python in `.python-version`
-(3.12), which the package also supports, so one environment serves both. Do not
-use syntax newer than Python 3.9 in `calaccess_raw/`.
+Supported levels: Python 3.11 to 3.14, Django 5.2, 6.0 and 6.1 (Django 6
+needs Python 3.12 or newer), django-postgres-copy 3, psycopg 3 and PostgreSQL.
+The development tools run on the Python in `.python-version` (3.12). Do not use
+syntax newer than Python 3.11 in `calaccess_raw/`. Do not add code for older
+versions.
+
+Migrations 0019 to 0023 were edited once, by hand, to remove the
+`django-internetarchive-storage` dependency. The models they touch are deleted
+in 0026, so the database ends up the same. Do not edit them again.
 
 The version comes from git tags through `setuptools_scm`. Never edit a version
 number by hand, and never create tags or releases without human approval.
@@ -61,16 +62,16 @@ site and the repository has no `live` tests or live-test workflow. Never add a
 test that downloads the real files; if one is ever needed, mark it
 `@pytest.mark.live` and add a manual workflow.
 
-CI runs the suite on Python 3.9, 3.10, 3.11 and 3.12, always with Django
-4.0. To try one Python locally, for example 3.9:
+CI runs the suite on every supported pair of Python and Django. To try one
+pair locally:
 
 ```sh
-make install-test UV_PYTHON=3.9
-make test UV_PYTHON=3.9
+make install-test UV_PYTHON=3.11
+make test UV_PYTHON=3.11 DJANGO=5.2
 ```
 
 `make test-tooling` runs the tests for the helper scripts in `scripts/` (they
-live in `tests/tooling/` and need Python 3.9 or newer, so the normal test run
+live in `tests/tooling/` and need Python 3.11 or newer, so the normal test run
 skips them).
 
 ## Development Workflow
@@ -208,8 +209,7 @@ publications without explicit human approval.
 - The package predates the template's docstring and type-hint rules, and its model
   docstrings are published as documentation, so Ruff does not check docstring style
   or type hints here. Write Google-style docstrings with type hints in new code
-  anyway (short forms only where Python 3.9 allows them: use `from __future__ import
-  annotations` or `typing` names).
+  anyway.
 - Use the configured Ruff and ty checks; do not introduce duplicate tooling
   without a project need.
 - Never commit generated build output, virtual environments, `.env` files,
