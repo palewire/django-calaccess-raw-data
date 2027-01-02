@@ -1,0 +1,29 @@
+name: Dependabot auto-merge
+
+# The rules live in one place: .github/actions/dependabot-automerge in
+# palewire/python-open-source-template. Nothing merges unless the default branch
+# requires the ci-ok and copilot-reviewed checks and the repository allows
+# auto-merge.
+#
+# A merge made by the workflow token starts no push workflows. This repository
+# has nothing to deploy from main, so none are listed.
+
+permissions: {}
+
+on:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+
+jobs:
+  automerge:
+    name: Apply merge rules
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: palewire/python-open-source-template/.github/actions/dependabot-automerge@main

@@ -200,7 +200,17 @@ The version comes from git tags. A maintainer pushes a tag, and the
 `PYPI_API_TOKEN` secret. `make ship` still uploads by hand from a clean checkout
 of a tag. Agents may
 prepare and validate a release but must not create tags, releases or package
-publications without explicit human approval.
+publications without explicit human approval. The steps are in `RELEASING.md`.
+Add notable changes under `Unreleased` in `CHANGELOG.md`.
+
+## Dependabot
+
+`.github/dependabot.yml` is security updates only, as the template's standard
+sets for CAL-ACCESS repositories. Generate it with
+`scripts/dependabot_standard.py` in `palewire/python-open-source-template`
+rather than editing it by hand. `.github/workflows/dependabot-automerge.yaml`
+merges patch and minor security updates only once `main` requires the `ci-ok`
+and `copilot-reviewed` checks and the repository allows auto-merge.
 
 ## Change Guidelines
 

@@ -3,10 +3,14 @@ include .editorconfig
 include .gitignore
 include .pre-commit-config.yaml
 include .python-version
+include .gitattributes
 include AGENTS.md
+include CHANGELOG.md
+include CODE_OF_CONDUCT.md
 include LICENSE
 include Makefile
 include README.md
+include RELEASING.md
 include SECURITY.md
 include uv.lock
 include zizmor.yml

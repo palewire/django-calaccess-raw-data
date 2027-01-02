@@ -1,0 +1,16 @@
+* text=auto eol=lf
+
+*.gif binary
+*.jpeg binary
+*.jpg binary
+*.png binary
+*.webp binary
+*.zip binary
+
+# Sample CAL-ACCESS files the tests read: keep their bytes exactly as committed.
+example/test-data/** -text
+
+# Already committed with Windows line endings.
+docs/calaccess_raw_files_report.csv -text
+docs/make.bat -text
+example/toolbox/templates/toolbox/models.rst -text
